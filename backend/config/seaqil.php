@@ -1,0 +1,40 @@
+<?php
+
+return [
+    'organization' => 'SEAMEO QITEP in Language',
+    'platform_name' => 'SEAQIL',
+    'tagline' => 'Empowering Language Learning Through Technology.',
+    'cookie_name' => 'seaqil_session_token',
+    'security' => [
+        'max_login_attempts' => (int) env('SEAQIL_MAX_LOGIN_ATTEMPTS', 5),
+        'lockout_minutes' => (int) env('SEAQIL_LOCKOUT_MINUTES', 15),
+        'session_ttl_minutes' => (int) env('SEAQIL_SESSION_TTL_MINUTES', 480),
+        'remember_ttl_minutes' => (int) env('SEAQIL_REMEMBER_TTL_MINUTES', 10080),
+        'otp_ttl_minutes' => 10,
+        'otp_resend_cooldown_seconds' => 60,
+        'otp_max_attempts' => 5,
+        'email_verification_ttl_minutes' => 60,
+        'password_reset_ttl_minutes' => 30,
+    ],
+    'ai' => [
+        'provider' => env('SEAQIL_AI_PROVIDER', 'fallback'),
+        'api_key' => env('SEAQIL_AI_API_KEY', ''),
+        'model' => env('SEAQIL_AI_MODEL', 'gpt-4o-mini'),
+        'base_url' => env('SEAQIL_AI_BASE_URL', 'https://api.openai.com/v1'),
+        'daily_token_limit' => (int) env('SEAQIL_AI_DAILY_TOKEN_LIMIT', 50000),
+        'rate_limit_per_min' => (int) env('SEAQIL_AI_RATE_LIMIT_PER_MIN', 20),
+        'chunk_size' => 600,
+        'chunk_overlap' => 100,
+    ],
+    'proctoring_defaults' => [
+        'max_violations' => 3,
+        'warning_1_threshold' => 1,
+        'warning_2_threshold' => 2,
+        'warning_3_threshold' => 3,
+        'escalate_threshold' => 3,
+        'terminate_threshold' => 4,
+        'auto_terminate_enabled' => true,
+        'require_fullscreen' => true,
+        'technical_limitations' => 'Pemantauan ujian berbasis browser mendeteksi perpindahan tab/halaman (visibilitychange & pagehide), kehilangan fokus jendela (blur/focus), keluar dari layar penuh (Fullscreen API), serta status koneksi. Browser tidak dapat mengakses proses sistem operasi di luar tab browser atau mendeteksi perangkat eksternal.',
+    ],
+];

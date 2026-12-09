@@ -1,0 +1,16 @@
+{
+  "name": "SEAQIL — SEAMEO QITEP in Language",
+  "short_name": "SEAQIL",
+  "description": "Integrated Learning Management, Examination, Assessment & Artificial Intelligence Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B1F3B",
+  "icons": [
+    {
+      "src": "/seaqil-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
